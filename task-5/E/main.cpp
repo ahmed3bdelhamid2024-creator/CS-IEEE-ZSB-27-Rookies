@@ -1,0 +1,34 @@
+#include <iostream>
+#include <stack>
+#include <utility>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+
+    stack<pair<int, int>> st; // {value, 1-based position}
+    for (int i = 1; i <= n; i++) {
+        int x;
+        cin >> x;
+
+        while (!st.empty() && st.top().first >= x) {
+            st.pop();
+        }
+
+        if (st.empty()) {
+            cout << 0;
+        } else {
+            cout << st.top().second;
+        }
+
+        if (i < n) cout << " ";
+        st.push({x, i});
+    }
+    cout << "\n";
+
+    return 0;
+}
